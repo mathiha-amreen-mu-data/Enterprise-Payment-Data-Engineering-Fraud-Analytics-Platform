@@ -1,58 +1,112 @@
-# Enterprise Payment Data Engineering & Fraud Analytics
+# Enterprise Payment Data Engineering & Fraud Analytics Platform
 
-An end-to-end payment data engineering project using **Python, SQL and Google Cloud** to design batch and streaming pipelines, implement data quality checks, and analyse fraudulent transaction patterns with **Power BI**.
+An end-to-end payment data engineering project focused on building batch and streaming data pipelines, implementing data quality checks, and analysing fraudulent transaction patterns using **Python, SQL, Google BigQuery and Power BI**.
 
-**Career track:** Data Engineer
+**Career Track:** Data Engineer | Data Analyst
 
-## Status
+## Project Status
 
-**In Progress** — Assignments 01–02 of 08 completed (13 of 70 tasks, 19%). Code, SQL and dashboard files will be added to this repository as the remaining assignments are completed; they are not all here yet.
+**In Progress** — Assignments 01–02 of 08 completed.
 
-## Objective / business problem
+| Assignment | Description | Status |
+|---|---|---|
+| 01 | Source Data Assessment | Completed |
+| 02 | SQL Data Profiling using BigQuery | Completed |
+| 03 | Historical Batch Data Ingestion | Next |
+| 04 | Data Transformation – Bronze, Silver & Gold | Planned |
+| 05 | Data Quality & Validation | Planned |
+| 06 | Streaming Data Pipeline | Planned |
+| 07 | Fraud Analytics & Power BI Dashboard | Planned |
+| 08 | Testing, Documentation & Final Submission | Planned |
 
-Payment platforms generate high volumes of transactions where data quality and fraud detection matter. This project covers the journey of payment transaction data — ingestion, profiling, validation, transformation and fraud analytics — so that transaction patterns can be trusted and investigated. Data is planned to be organised in Bronze, Silver and Gold layers, from raw ingested transactions through cleaned, validated tables to analysis-ready fraud analytics.
+Implementation code, SQL scripts, dashboards and supporting documentation will be added progressively as each assignment is completed.
 
-## Tools used
+## Business Problem
 
-- **Python** — data processing and pipeline logic
-- **SQL** — profiling, validation and analysis queries
-- **Google BigQuery / Google Cloud (GCP)** — cloud data warehouse and querying
-- **Google Colab** — Python development and analysis environment
-- **Power BI** — fraud analytics dashboards
-- **Git & GitHub** — version control
+Payment platforms generate large volumes of transactions. Maintaining data accuracy, consistency and reliable fraud analytics is essential for identifying suspicious transaction patterns.
 
-## Planned workflow / approach
+This project aims to develop an end-to-end data engineering workflow covering data ingestion, profiling, validation, transformation and fraud analytics.
 
-1. **Ingestion** — payment transaction data is loaded in batch, with a streaming path designed for near-real-time events.
-2. **Data profiling** — transaction volume, missing values, duplicate records, amounts, timestamps, and customer/terminal relationships are profiled (see the related [BigQuery data-profiling assignment](https://github.com/mathiha-amreen-mu-data/sql-assignment-02-data-profiling.sql)).
-3. **Data quality checks** — completeness, uniqueness, validity and fraud-label consistency checks flag records that need attention.
-4. **Transformation** — cleaned, validated transactions are modelled into analysis-ready tables.
-5. **Fraud analytics** — fraudulent transaction patterns are analysed and presented in Power BI for investigation.
+The planned architecture follows a **Bronze, Silver and Gold data layer approach**:
 
-## Deliverables (files to be added)
+- **Bronze:** Raw ingested transaction data.
+- **Silver:** Cleaned, standardised and validated data.
+- **Gold:** Analysis-ready data for reporting and fraud analytics.
 
-- Python pipeline and processing code, as each assignment is completed
-- SQL profiling, validation and transformation queries
-- Power BI dashboard file for fraud analytics
-- Supporting documentation of assumptions and data quality checks
+## Data Source
 
-## How to run
+**Google FraudFinder**
 
-Once the implementation files are added:
+Source Project: `cymbal-fraudfinder`
 
-- The SQL profiling and validation queries run in **Google BigQuery**: open the BigQuery console, select your project/dataset, and run the queries.
-- Python processing steps run in a standard Python environment (`python` with Pandas) or Google Colab.
-- Power BI dashboards open in Power BI Desktop and connect to the modelled tables.
+Source datasets:
+- `tx`
+- `demographics`
 
-> Note: implementation files for this project are being organised into this repository as assignments are completed. The profiling SQL is available in the linked repository above.
+Source tables:
+- `tx.tx` – Transaction records
+- `tx.txlabels` – Fraud labels
+- `demographics.customers` – Customer information
+- `demographics.terminals` – Terminal information
+- `demographics.customersterminals` – Customer-terminal relationships
 
-## Key learnings so far
+**Dataset note:** Google FraudFinder is synthetic data used for learning and engineering demonstrations, not real banking customer transactions.
 
-- Profiling data before building pipelines prevents downstream surprises.
-- Data quality checks (missing values, duplicates, label validation) are essential before fraud analysis.
-- Batch and streaming paths need consistent schemas and validation rules.
-- Clear documentation of assumptions makes pipelines easier to review and maintain.
+## Technology Stack
 
-## Author
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and pipeline development |
+| SQL | Data profiling, transformation and validation |
+| Google BigQuery | Cloud data warehouse and SQL processing |
+| Google Cloud Storage | Planned data storage |
+| Google Cloud Pub/Sub | Planned event ingestion |
+| Apache Beam | Planned pipeline development |
+| Google Cloud Dataflow | Planned batch and streaming processing |
+| Google Colab | Browser-based Python development |
+| Power BI | Fraud analytics and dashboards |
+| Git & GitHub | Version control and project documentation |
 
-**Mathiha Amreen M U** — Data Engineer | Data Analyst · [LinkedIn](https://www.linkedin.com/in/mathiha-amreen-m-u-16b9a92a1/)
+## Project Workflow
+
+1. **Source Assessment:** Identify source tables, schemas and relationships.
+2. **Data Profiling:** Analyse transaction volume, missing values, duplicates, amounts, timestamps and fraud labels.
+3. **Historical Batch Ingestion:** Build a workflow to ingest historical transaction data.
+4. **Data Transformation:** Develop Bronze, Silver and Gold data layers.
+5. **Data Quality:** Implement completeness, uniqueness, validity and relationship checks.
+6. **Streaming Pipeline:** Explore event-based transaction ingestion and processing.
+7. **Fraud Analytics:** Analyse transaction patterns and develop Power BI dashboards.
+8. **Testing & Documentation:** Validate the pipeline and prepare final project documentation.
+
+## Completed Work
+
+### Assignment 01 – Source Data Assessment
+
+- Identified five Google FraudFinder source tables.
+- Examined table schemas and data types.
+- Documented transaction, customer, terminal and fraud-label relationships.
+
+### Assignment 02 – SQL Data Profiling
+
+- Profiled 111,033,227 transaction records.
+- Checked missing values and duplicate transaction IDs.
+- Analysed transaction amounts and timestamp coverage.
+- Validated customer and terminal relationships.
+- Analysed fraud and normal transaction labels.
+
+**Key profiling findings:**
+- Total transactions: 111,033,227
+- Missing values in profiled transaction columns: 0
+- Duplicate transaction IDs: 0
+- Fraud records: 2,228,521
+- Normal records: 108,804,706
+- Fraud proportion: approximately 2.007%
+
+## Repository Structure
+
+```text
+Enterprise-Payment-Data-Engineering-Fraud-Analytics-Platform/
+│
+├── README.md
+│
+├── docs/
